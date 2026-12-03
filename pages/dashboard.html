@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard HRD - Kopi Senja (Rachel Zulaikha)</title>
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Gen Z Modern Aesthetic Style -->
+  <link rel="stylesheet" href="../assets/css/skeuomorphic.css">
+  <style>
+    .welcome-banner {
+      background: linear-gradient(135deg, #fdf6ec 0%, #faecd8 100%);
+      border: 1.5px solid #ebd9c2;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .welcome-text h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--coffee-dark);
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+
+    .welcome-text p {
+      color: var(--coffee-mocha);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .badge-shift-pill {
+      background: #ffffff;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--coffee-caramel);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .user-avatar-initials {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+      color: #3e2e25;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--coffee-caramel);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-badge">
+          ☕
+        </div>
+        <div class="brand-info">
+          <h1>KOPI SENJA</h1>
+          <p>People &amp; Culture</p>
+        </div>
+      </div>
+
+      <!-- User Profile: Rachel Zulaikha -->
+      <div class="sidebar-user">
+        <div class="user-avatar-initials">
+          RZ
+        </div>
+        <div class="user-details">
+          <h4>Rachel Zulaikha</h4>
+          <span>Head of HRD</span>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Menu Navigasi</div>
+        <div class="nav-item">
+          <a href="dashboard.html" class="nav-link active">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="data-master.html" class="nav-link">
+            <i class="fas fa-users"></i>
+            <span>Data Master Crew</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="presensi.html" class="nav-link">
+            <i class="fas fa-user-clock"></i>
+            <span>Data Absensi Crew</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="approval.html" class="nav-link">
+            <i class="fas fa-check-double"></i>
+            <span>Approval Izin &amp; Cuti</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="form.html" class="nav-link">
+            <i class="fas fa-user-plus"></i>
+            <span>Tambah Data Crew</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="laporan.html" class="nav-link">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <span>Laporan &amp; Payroll</span>
+          </a>
+        </div>
+
+        <div class="nav-section-title">Portal Karyawan</div>
+        <div class="nav-item">
+          <a href="portal-pegawai.html" class="nav-link" style="color: var(--coksu-primary); font-weight: 700;">
+            <i class="fas fa-user-shield"></i>
+            <span>Buka Portal Pegawai</span>
+          </a>
+        </div>
+
+        <div class="nav-item" style="margin-top: 1.5rem;">
+          <a href="../index.html" class="nav-link" style="color: #d63031;">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Keluar Sesi</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- HEADER -->
+      <header class="top-header">
+        <div class="header-left">
+          <button id="sidebarToggle" class="sidebar-toggle-btn" aria-label="Toggle Sidebar">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="page-title-box">
+            <h2>DASHBOARD PEOPLE OPERATIONS</h2>
+            <span>Monitoring Tim Barista &amp; Kehadiran Shift</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="skeuo-clock-badge">
+            <i class="fas fa-clock"></i>
+            <span id="skeuoClock" class="skeuo-clock-text">--:--:-- WIB</span>
+          </div>
+
+          <a href="presensi.html" class="btn-skeuo btn-brass">
+            <i class="fas fa-clipboard-check"></i> Cek Absensi Hari Ini
+          </a>
+        </div>
+      </header>
+
+      <!-- CONTENT BODY -->
+      <div class="content-body">
+
+        <!-- WELCOME BANNER (BSD & KEMANG) -->
+        <div class="welcome-banner">
+          <div class="welcome-text">
+            <h2>Halo, Rachel Zulaikha!</h2>
+            <p>Cabang BSD &amp; Kemang beroperasi normal hari ini.</p>
+          </div>
+          <div>
+            <span class="badge-shift-pill">
+              <i class="fas fa-store" style="color: var(--coffee-caramel);"></i> 2 Cabang: BSD &amp; Kemang
+            </span>
+          </div>
+        </div>
+
+        <!-- STATS CARDS -->
+        <section class="stats-grid">
+          <div class="stat-box gold">
+            <div class="stat-data">
+              <h4>Total Crew Barista</h4>
+              <div id="statTotalEmployees" class="stat-number">0</div>
+              <div class="stat-note">BSD &amp; Kemang</div>
+            </div>
+            <div class="stat-icon-dial">
+              <i class="fas fa-users"></i>
+            </div>
+          </div>
+
+          <div class="stat-box green">
+            <div class="stat-data">
+              <h4>Crew On-Duty Hari Ini</h4>
+              <div id="statActiveEmployees" class="stat-number">0 On-Duty</div>
+              <div class="stat-note">Shift Pagi &amp; Siang</div>
+            </div>
+            <div class="stat-icon-dial">
+              <i class="fas fa-user-clock"></i>
+            </div>
+          </div>
+
+          <div class="stat-box blue">
+            <div class="stat-data">
+              <h4>Cabang Outlet</h4>
+              <div id="statDeptCount" class="stat-number">2 Cabang</div>
+              <div class="stat-note">BSD &amp; Kemang</div>
+            </div>
+            <div class="stat-icon-dial">
+              <i class="fas fa-store"></i>
+            </div>
+          </div>
+
+          <div class="stat-box red">
+            <div class="stat-data">
+              <h4>Beban Gaji Crew</h4>
+              <div id="statTotalPayroll" class="stat-number" style="font-size: 1.5rem;">Rp 0</div>
+              <div class="stat-note">Total payroll berjalan</div>
+            </div>
+            <div class="stat-icon-dial">
+              <i class="fas fa-wallet"></i>
+            </div>
+          </div>
+        </section>
+
+        <!-- AREA GRAFIK -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 2rem; margin-bottom: 2rem;">
+          
+          <div class="dossier-card" style="margin-bottom: 0;">
+            <div class="dossier-header">
+              <div class="dossier-title">
+                <i class="fas fa-chart-pie" style="color: var(--coffee-caramel);"></i>
+                <h3>Distribusi Posisi Crew</h3>
+              </div>
+            </div>
+            <div class="dossier-body">
+              <div style="height: 280px; position: relative;">
+                <canvas id="deptDistributionChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="dossier-card" style="margin-bottom: 0;">
+            <div class="dossier-header">
+              <div class="dossier-title">
+                <i class="fas fa-calendar-check" style="color: var(--accent-purple);"></i>
+                <h3>Kehadiran Shift Mingguan</h3>
+              </div>
+            </div>
+            <div class="dossier-body">
+              <div style="height: 280px; position: relative;">
+                <canvas id="weeklyAttendanceChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- LIVE DATA ABSEN -->
+        <section class="dossier-card">
+          <div class="dossier-header">
+            <div class="dossier-title">
+              <i class="fas fa-user-clock" style="color: #2e7d32;"></i>
+              <div>
+                <h3 style="margin: 0;">Data Absensi Crew Hari Ini</h3>
+                <small style="color: var(--text-muted); font-size: 0.78rem;">Monitoring shift cabang BSD &amp; Kemang</small>
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <a href="presensi.html" class="btn-skeuo btn-steel" style="padding: 6px 14px; font-size: 0.82rem;">
+                Lihat Selengkapnya
+              </a>
+              <button onclick="exportAttendanceToSpreadsheet()" class="btn-skeuo btn-brass" style="padding: 6px 14px; font-size: 0.82rem;">
+                <i class="fas fa-file-excel"></i> Ekspor CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="dossier-body">
+            <div class="table-responsive">
+              <table class="table-skeuo">
+                <thead>
+                  <tr>
+                    <th>No.</th>
+                    <th>Nama Crew &amp; ID</th>
+                    <th>Cabang Outlet</th>
+                    <th>Shift Kerja</th>
+                    <th>Jam Masuk</th>
+                    <th>Jam Keluar</th>
+                    <th>Status Presensi</th>
+                    <th>Keterangan</th>
+                  </tr>
+                </thead>
+                <tbody id="attendanceTableBody">
+                  <!-- Data absen dinamis -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- FOOTER BERSIH -->
+      <footer class="admin-footer">
+        <div>
+          &copy; 2026 <strong>Kopi Senja People Ops</strong>
+        </div>
+        <div>
+          HR In-Charge: <strong style="color: var(--coffee-dark);">Rachel Zulaikha</strong>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <div id="skeuoToast" class="toast-skeuo"></div>
+
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/chart-hrms.js"></script>
+</body>
+</html>

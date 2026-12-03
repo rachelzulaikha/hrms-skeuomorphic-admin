@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Approval Izin &amp; Cuti - Kopi Senja (Rachel Zulaikha)</title>
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Tema Coklat Susu Modern -->
+  <link rel="stylesheet" href="../assets/css/skeuomorphic.css">
+  <style>
+    .user-avatar-initials {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, #dbc5b2, #a8724d);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(70, 43, 25, 0.15);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-badge">
+          ☕
+        </div>
+        <div class="brand-info">
+          <h1>KOPI SENJA</h1>
+          <p>People &amp; Culture</p>
+        </div>
+      </div>
+
+      <!-- User Profile: Rachel Zulaikha -->
+      <div class="sidebar-user">
+        <div class="user-avatar-initials">
+          RZ
+        </div>
+        <div class="user-details">
+          <h4>Rachel Zulaikha</h4>
+          <span>Head of HRD</span>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Menu Navigasi</div>
+        <div class="nav-item">
+          <a href="dashboard.html" class="nav-link">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="data-master.html" class="nav-link">
+            <i class="fas fa-users"></i>
+            <span>Data Master Crew</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="presensi.html" class="nav-link">
+            <i class="fas fa-user-clock"></i>
+            <span>Data Absensi Crew</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="approval.html" class="nav-link active">
+            <i class="fas fa-check-double"></i>
+            <span>Approval Izin &amp; Cuti</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="form.html" class="nav-link">
+            <i class="fas fa-user-plus"></i>
+            <span>Tambah Data Crew</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="laporan.html" class="nav-link">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <span>Laporan &amp; Payroll</span>
+          </a>
+        </div>
+
+        <div class="nav-section-title">Portal Karyawan</div>
+        <div class="nav-item">
+          <a href="portal-pegawai.html" class="nav-link" style="color: var(--coksu-primary); font-weight: 700;">
+            <i class="fas fa-user-shield"></i>
+            <span>Buka Portal Pegawai</span>
+          </a>
+        </div>
+
+        <div class="nav-item" style="margin-top: 1.5rem;">
+          <a href="../index.html" class="nav-link" style="color: #c0392b;">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Keluar Sesi</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- HEADER -->
+      <header class="top-header">
+        <div class="header-left">
+          <button id="sidebarToggle" class="sidebar-toggle-btn" aria-label="Toggle Sidebar">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="page-title-box">
+            <h2>APPROVAL IZIN &amp; CUTI CREW</h2>
+            <span>Persetujuan Izin Sakit, Cuti Tahunan &amp; Shift Off (Rachel Zulaikha)</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="skeuo-clock-badge">
+            <i class="fas fa-clock"></i>
+            <span id="skeuoClock" class="skeuo-clock-text">--:--:-- WIB</span>
+          </div>
+
+          <a href="portal-pegawai.html" class="btn-skeuo btn-brass">
+            <i class="fas fa-mobile-alt"></i> Simulasi Portal Pegawai
+          </a>
+        </div>
+      </header>
+
+      <!-- CONTENT BODY -->
+      <div class="content-body">
+
+        <!-- STATS CARD APPROVAL -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
+          <div style="background: #ffffff; border: 1.5px solid var(--cream-border); padding: 1.25rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+            <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Menunggu Tindakan</div>
+            <div id="statPendingLeave" style="font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; color: #a8581e;">0 Pengajuan</div>
+            <small style="color: var(--text-muted);">Perlu ditinjau HRD</small>
+          </div>
+
+          <div style="background: #ffffff; border: 1.5px solid var(--cream-border); padding: 1.25rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+            <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Telah Disetujui</div>
+            <div id="statApprovedLeave" style="font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; color: #1e6b35;">0 Disetujui</div>
+            <small style="color: var(--text-muted);">Shift otomatis disesuaikan</small>
+          </div>
+
+          <div style="background: #ffffff; border: 1.5px solid var(--cream-border); padding: 1.25rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+            <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Permohonan Ditolak</div>
+            <div id="statRejectedLeave" style="font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; color: #b73229;">0 Ditolak</div>
+            <small style="color: var(--text-muted);">Kebutuhan kuota bar</small>
+          </div>
+        </div>
+
+        <!-- TABEL APPROVAL -->
+        <section class="dossier-card">
+          <div class="dossier-header">
+            <div class="dossier-title">
+              <i class="fas fa-clipboard-check" style="color: var(--coksu-primary); font-size: 1.25rem;"></i>
+              <div>
+                <h3 style="margin: 0;">Daftar Pengajuan Izin &amp; Cuti Barista</h3>
+                <small style="color: var(--text-muted); font-size: 0.78rem;">Klik tombol Setujui atau Tolak untuk memproses permohonan</small>
+              </div>
+            </div>
+            <button onclick="renderApprovalTable()" class="btn-skeuo btn-steel" style="padding: 4px 12px; font-size: 0.8rem;">
+              <i class="fas fa-sync-alt"></i> Refresh Log
+            </button>
+          </div>
+
+          <div class="dossier-body">
+            
+            <!-- TOOLBAR FILTER -->
+            <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: center;" class="search-bar-wrap">
+              <div style="flex: 1; min-width: 200px;">
+                <label style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">Status Approval:</label>
+                <select id="appStatusFilter" class="select-skeuo">
+                  <option value="ALL">Semua Status</option>
+                  <option value="MENUNGGU">Menunggu Approval (Pending)</option>
+                  <option value="DISETUJUI">Disetujui (Approved)</option>
+                  <option value="DITOLAK">Ditolak (Rejected)</option>
+                </select>
+              </div>
+
+              <div style="flex: 1; min-width: 200px;">
+                <label style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">Cabang Outlet:</label>
+                <select id="appOutletFilter" class="select-skeuo">
+                  <option value="ALL">Semua Cabang (BSD &amp; Kemang)</option>
+                  <option value="Cabang BSD">Cabang BSD</option>
+                  <option value="Cabang Kemang">Cabang Kemang</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- TABEL APPROVAL -->
+            <div class="table-responsive">
+              <table class="table-skeuo">
+                <thead>
+                  <tr>
+                    <th>No.</th>
+                    <th>Nama Crew &amp; ID</th>
+                    <th>Cabang</th>
+                    <th>Jenis Izin</th>
+                    <th>Periode Tanggal</th>
+                    <th>Alasan Pengajuan</th>
+                    <th>Status &amp; Respon HR</th>
+                    <th style="text-align: center;">Tindakan HRD</th>
+                  </tr>
+                </thead>
+                <tbody id="approvalTableBody">
+                  <!-- Data approval di-render JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <div style="margin-top: 1.25rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--text-muted);">
+              <div>
+                <i class="fas fa-info-circle" style="color: var(--coksu-primary);"></i> Setiap persetujuan atau penolakan akan langsung tersinkronisasi ke Portal Pegawai yang bersangkutan.
+              </div>
+              <div>
+                Otorisasi: <strong style="color: var(--coksu-dark);">Rachel Zulaikha</strong>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="admin-footer">
+        <div>
+          &copy; 2026 <strong>Kopi Senja People Ops</strong>
+        </div>
+        <div>
+          HR In-Charge: <strong style="color: var(--coksu-dark);">Rachel Zulaikha</strong>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <div id="skeuoToast" class="toast-skeuo"></div>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master Layout - Kopi Senja (Rachel Zulaikha)</title>
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Gen Z Modern Aesthetic Style -->
+  <link rel="stylesheet" href="../assets/css/skeuomorphic.css">
+  <style>
+    .user-avatar-initials {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+      color: #3e2e25;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--coffee-caramel);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-badge">
+          ☕
+        </div>
+        <div class="brand-info">
+          <h1>KOPI SENJA</h1>
+          <p>People &amp; Culture</p>
+        </div>
+      </div>
+
+      <!-- User Profile: Rachel Zulaikha -->
+      <div class="sidebar-user">
+        <div class="user-avatar-initials">
+          RZ
+        </div>
+        <div class="user-details">
+          <h4>Rachel Zulaikha</h4>
+          <span>Head of HRD</span>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Menu Navigasi</div>
+        <div class="nav-item">
+          <a href="dashboard.html" class="nav-link">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="data-master.html" class="nav-link">
+            <i class="fas fa-users"></i>
+            <span>Data Master Crew</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="presensi.html" class="nav-link">
+            <i class="fas fa-user-clock"></i>
+            <span>Data Absensi Crew</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="approval.html" class="nav-link">
+            <i class="fas fa-check-double"></i>
+            <span>Approval Izin &amp; Cuti</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="form.html" class="nav-link">
+            <i class="fas fa-user-plus"></i>
+            <span>Tambah Data Crew</span>
+          </a>
+        </div>
+        <div class="nav-item">
+          <a href="laporan.html" class="nav-link">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <span>Laporan &amp; Payroll</span>
+          </a>
+        </div>
+
+        <div class="nav-section-title">Portal Karyawan</div>
+        <div class="nav-item">
+          <a href="portal-pegawai.html" class="nav-link" style="color: var(--coksu-primary); font-weight: 700;">
+            <i class="fas fa-user-shield"></i>
+            <span>Buka Portal Pegawai</span>
+          </a>
+        </div>
+
+        <div class="nav-item" style="margin-top: 1.5rem;">
+          <a href="../index.html" class="nav-link" style="color: #d63031;">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Keluar Sesi</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- HEADER -->
+      <header class="top-header">
+        <div class="header-left">
+          <button id="sidebarToggle" class="sidebar-toggle-btn" aria-label="Toggle Sidebar">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="page-title-box">
+            <h2>MASTER TEMPLATE SLICING</h2>
+            <span>Struktur Layouting Dasar (Sidebar - Header - Content - Footer)</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="skeuo-clock-badge">
+            <i class="fas fa-clock"></i>
+            <span id="skeuoClock" class="skeuo-clock-text">--:--:-- WIB</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENT BODY -->
+      <div class="content-body">
+
+        <section class="dossier-card">
+          <div class="dossier-header">
+            <div class="dossier-title">
+              <i class="fas fa-layer-group" style="color: var(--coffee-caramel); font-size: 1.25rem;"></i>
+              <h3>ARSITEKTUR LAYOUT ADMIN PANEL</h3>
+            </div>
+            <span class="dossier-badge-number">TEMPLATE-CORE</span>
+          </div>
+
+          <div class="dossier-body">
+            <p style="margin-bottom: 1.5rem; line-height: 1.6; color: var(--text-muted);">
+              Template master layout untuk manajemen tim dan barista <strong>Kopi Senja (Cabang BSD &amp; Cabang Kemang)</strong> dengan arsitektur flexbox dan grid yang responsif.
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
+              <div style="background: #faf7f2; border: 1.5px solid var(--cream-border); padding: 1.25rem; border-radius: 14px;">
+                <h4 style="font-family: var(--font-display); color: var(--coffee-dark); margin-bottom: 6px;"><i class="fas fa-coffee" style="color: var(--coffee-caramel);"></i> 2 Cabang Kedai</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Fokus operasional pada Cabang BSD dan Cabang Kemang.</p>
+              </div>
+
+              <div style="background: #faf7f2; border: 1.5px solid var(--cream-border); padding: 1.25rem; border-radius: 14px;">
+                <h4 style="font-family: var(--font-display); color: var(--coffee-dark); margin-bottom: 6px;"><i class="fas fa-user-clock" style="color: var(--accent-purple);"></i> Presensi Shift</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Pencatatan jam masuk, jam keluar, dan status kehadiran crew.</p>
+              </div>
+
+              <div style="background: #faf7f2; border: 1.5px solid var(--cream-border); padding: 1.25rem; border-radius: 14px;">
+                <h4 style="font-family: var(--font-display); color: var(--coffee-dark); margin-bottom: 6px;"><i class="fas fa-mobile-alt" style="color: #ff9a8b;"></i> Responsif</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Tampilan rapi dan nyaman diakses melalui laptop, tablet, maupun smartphone.</p>
+              </div>
+            </div>
+
+            <div style="margin-top: 2rem; display: flex; gap: 12px; flex-wrap: wrap;">
+              <a href="dashboard.html" class="btn-skeuo btn-brass">
+                <i class="fas fa-home"></i> Buka Dashboard
+              </a>
+              <a href="data-master.html" class="btn-skeuo btn-steel">
+                <i class="fas fa-users"></i> Buka Data Master Crew
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- FOOTER BERSIH -->
+      <footer class="admin-footer">
+        <div>
+          &copy; 2026 <strong>Kopi Senja People Ops</strong>
+        </div>
+        <div>
+          HR In-Charge: <strong style="color: var(--coffee-dark);">Rachel Zulaikha</strong>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <div id="skeuoToast" class="toast-skeuo"></div>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

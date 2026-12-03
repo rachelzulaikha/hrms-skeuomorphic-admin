@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#855535">
+  <meta name="description" content="Portal demo HRMS Kopi Senja untuk pengelolaan crew, presensi, izin, dan dashboard HRD.">
+  <title>Kopi Senja People Ops - Portal HRD</title>
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Gen Z Modern Aesthetic Style -->
+  <link rel="stylesheet" href="assets/css/skeuomorphic.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+      background: #f8f6f0;
+      background-image: 
+        radial-gradient(circle at 10% 10%, rgba(200, 129, 65, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(108, 92, 231, 0.06) 0%, transparent 40%);
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .login-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1.5px solid var(--cream-border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 50px rgba(30, 23, 19, 0.08);
+      padding: 2.75rem 2.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #855535, #dac5b2, #a8724d);
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .brand-icon-circle {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 1rem;
+      background: linear-gradient(135deg, #dac5b2 0%, #855535 100%);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 8px 18px rgba(70, 43, 25, 0.22);
+    }
+
+    .login-brand h2 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--coffee-dark);
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+
+    .login-brand p {
+      font-size: 0.85rem;
+      color: var(--coffee-caramel);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-icon-circle">
+          ☕
+        </div>
+        <h2>Kopi Senja People Ops</h2>
+        <p>Portal Manajemen HR &amp; Crew</p>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="username"><i class="fas fa-user-circle" style="color: var(--coffee-caramel); margin-right: 6px;"></i> Username / Email</label>
+          <input type="text" id="username" class="input-skeuo" placeholder="Masukkan username" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label for="password"><i class="fas fa-lock" style="color: var(--coffee-caramel); margin-right: 6px;"></i> Kata Sandi</label>
+          <input type="password" id="password" class="input-skeuo" placeholder="Masukkan kata sandi" required autocomplete="current-password">
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.75rem; font-size: 0.85rem;">
+          <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text-muted);">
+            <input type="checkbox" checked style="accent-color: var(--coffee-dark);"> Ingat sesi saya
+          </label>
+          <a href="#" style="color: var(--coffee-caramel); text-decoration: none; font-weight: 600;" onclick="showToast('Silakan langsung klik tombol Masuk di bawah.', 'info'); return false;">Lupa Sandi?</a>
+        </div>
+
+        <button type="submit" class="btn-skeuo btn-brass" style="width: 100%; padding: 0.85rem; font-size: 0.95rem;">
+          <i class="fas fa-sign-in-alt"></i> Masuk sebagai HRD (Rachel Zulaikha)
+        </button>
+
+        <div style="margin: 1.5rem 0 1rem; position: relative; text-align: center;">
+          <hr style="border: 0; border-top: 1px solid var(--cream-border);">
+          <span style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: #ffffff; padding: 0 12px; font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">ATAU</span>
+        </div>
+
+        <a href="pages/portal-pegawai.html" class="btn-skeuo" style="width: 100%; padding: 0.75rem; font-size: 0.88rem; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; background: #faf5ee; color: var(--coksu-dark); border: 1.5px solid var(--cream-border); font-weight: 700;">
+          <i class="fas fa-id-badge" style="color: var(--coksu-primary);"></i> Masuk ke Portal Pegawai &bull; Barista
+        </a>
+      </form>
+    </div>
+  </div>
+
+  <div id="skeuoToast" class="toast-skeuo"></div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim().toLowerCase();
+      const password = document.getElementById('password').value;
+      const validUsers = [
+        { username: 'rachel.zulaikha', password: 'admin123', name: 'Rachel Zulaikha' },
+        { username: 'admin', password: 'admin123', name: 'Administrator Demo' }
+      ];
+      const account = validUsers.find(item => item.username === username && item.password === password);
+
+      if (!account) {
+        showToast('Username atau kata sandi demo tidak sesuai.', 'danger');
+        document.getElementById('password').select();
+        return;
+      }
+
+      showToast('Login berhasil! Mengalihkan ke dashboard...', 'success');
+      sessionStorage.setItem('HRMS_AUTH', JSON.stringify({ user: account.name, role: 'Head of HRD', demo: true }));
+      setTimeout(() => {
+        window.location.href = 'pages/dashboard.html';
+      }, 500);
+    }
+  </script>
+</body>
+</html>
